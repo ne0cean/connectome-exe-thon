@@ -33,6 +33,10 @@ VERIFIER_NO_DOTENV=1 VERIFIER_PROVIDER=mock node bin/verifier.mjs price "예시 
 
 도구: `verify_price` · `verify_claim` · `court_claim` · `verify_done` · `check_receipt` · `agent_reputation` · `verifier_usage`
 
+### mcpfs PoC (mock 전용)
+
+기존 MCP 서버를 `openai/mcpfs`의 Linux FUSE 파일시스템으로 노출하는 선택형 실험은 [`examples/mcpfs/README.md`](examples/mcpfs/README.md)를 참고하세요. 이 예제는 `.env`와 공급자 자격증명은 전달하지 않고, mock 공급자와 저장소 밖 임시 키·원장만 사용하며 mock 결과로 결제 허가를 내지 않습니다. 호스트 `PATH`도 전달하므로 신뢰할 수 있는 셸에서만 실행하세요. upstream이 운영 준비가 되지 않은 개발자 데모라고 명시하므로 실서비스에는 연결하지 마세요.
+
 결제 측은 `verify_price` 에 1회용 `request_nonce`(문자열)를 넣고, 받은 영수증을 `check_receipt` 에 **자기가 결제하려는 내용**(`expected_nonce` · `expected_item` · `expected_price_krw` · `expected_seller_url`)과 함께 넣습니다. **결제를 실행해도 되는지는 `authorizes` 한 필드로만 판단합니다** — `valid` 는 "서명·발급자·다이제스트·만료·nonce 가 맞는 진짜 영수증"이라는 뜻일 뿐이라 정지·사후 영수증도 `valid: true` 입니다. `authorizes` 는 아래가 **모두** 맞을 때만 `true` 이고, 막은 사유는 `not_authorized` 에 나옵니다.
 
 - `valid` · 과정(process) 영수증 · 판정 `proceed` · 가격 영수증(사실 주장 영수증은 결제 허가가 아님)
